@@ -1,0 +1,16 @@
+{
+  "name": "dota2-inhouse",
+  "version": "1.0.0",
+  "description": "Dota 2 内战玩家资料库（前端 + Express 后端 + SQLite 数据库）",
+  "main": "server.js",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "@libsql/client": "^0.17.4",
+    "express": "^4.21.2"
+  }
+}
