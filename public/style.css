@@ -1,0 +1,484 @@
+/* ============================================================
+ * Dota 2 内战玩家资料库 —— 样式文件
+ * 整体风格：深色电竞风（暗底 + Dota 红 + 金色点缀）
+ * ============================================================ */
+
+/* ---------- 全局基础 ---------- */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  /* 深蓝黑底色，接近 Dota 2 客户端的暗色基调 */
+  background: #0e1118 radial-gradient(circle at 50% -10%, #1c2333 0%, #0e1118 60%);
+  color: #d8dce6;
+  font-family: "PingFang SC", "Microsoft YaHei", "Helvetica Neue", sans-serif;
+  min-height: 100vh;
+  padding-bottom: 40px;
+}
+
+/* ---------- 通用按钮 ---------- */
+.btn-primary {
+  background: linear-gradient(180deg, #c23c2a, #a32f20);
+  border: 1px solid #e0503a;
+  color: #fff;
+  border-radius: 6px;
+  padding: 10px 22px;
+  font-size: 0.95rem;
+  font-weight: bold;
+  cursor: pointer;
+  transition: filter 0.2s, transform 0.1s;
+}
+
+.btn-primary:hover { filter: brightness(1.15); }
+.btn-primary:active { transform: scale(0.97); }
+
+.btn-ghost {
+  background: transparent;
+  border: 1px solid #2a3247;
+  color: #7a8299;
+  border-radius: 6px;
+  padding: 8px 16px;
+  font-size: 0.85rem;
+  cursor: pointer;
+  transition: color 0.2s, border-color 0.2s;
+}
+
+.btn-ghost:hover { color: #e8c872; border-color: #e8c872; }
+
+/* ---------- 顶部区域 ---------- */
+.site-header {
+  text-align: center;
+  padding: 36px 16px 8px;
+}
+
+.site-title {
+  font-size: 2rem;
+  letter-spacing: 2px;
+  color: #e8c872; /* Dota 金 */
+  text-shadow: 0 0 18px rgba(232, 200, 114, 0.25);
+}
+
+.site-title span {
+  color: #c23c2a; /* Dota 红 */
+  font-size: 1.2rem;
+  display: block;
+  letter-spacing: 6px;
+  margin-top: 4px;
+}
+
+.site-subtitle {
+  color: #7a8299;
+  font-size: 0.85rem;
+  margin: 8px 0 18px;
+}
+
+#btn-register { margin-bottom: 20px; }
+
+/* ---------- 筛选 / 搜索工具栏 ---------- */
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  justify-content: center;
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.search-input,
+.filter-select {
+  background: #161b26;
+  border: 1px solid #2a3247;
+  border-radius: 6px;
+  color: #d8dce6;
+  padding: 10px 14px;
+  font-size: 0.95rem;
+  outline: none;
+  transition: border-color 0.2s;
+}
+
+.search-input {
+  flex: 1 1 260px;
+  max-width: 420px;
+}
+
+.filter-select {
+  flex: 0 1 160px;
+  cursor: pointer;
+}
+
+.search-input:focus,
+.filter-select:focus {
+  border-color: #c23c2a; /* 聚焦时亮起 Dota 红 */
+}
+
+.result-count {
+  margin-top: 14px;
+  font-size: 0.8rem;
+  color: #7a8299;
+}
+
+/* ---------- 玩家卡片列表 ---------- */
+.player-list {
+  display: grid;
+  /* 自适应网格：桌面多列，手机自动变单列 */
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 18px;
+  max-width: 1200px;
+  margin: 24px auto 0;
+  padding: 0 16px;
+}
+
+/* ---------- 玩家卡片 ---------- */
+.player-card {
+  background: linear-gradient(160deg, #171d2a 0%, #12161f 100%);
+  border: 1px solid #262e42;
+  border-radius: 10px;
+  padding: 18px;
+  cursor: pointer;
+  transition: transform 0.15s, border-color 0.15s, box-shadow 0.15s;
+}
+
+.player-card:hover {
+  transform: translateY(-3px);
+  border-color: #c23c2a;
+  box-shadow: 0 6px 24px rgba(194, 60, 42, 0.15);
+}
+
+/* 卡片头部：头像 + 昵称 + 段位徽章 */
+.card-head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.avatar {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.3rem;
+  font-weight: bold;
+  color: #10131a;
+  background: #3a4257;
+  border: 2px solid rgba(255, 255, 255, 0.12);
+}
+
+.player-name {
+  font-size: 1.15rem;
+  font-weight: bold;
+  color: #eef1f8;
+}
+
+/* ---------- 段位徽章（8 个段位各有配色） ---------- */
+.rank-badge {
+  display: inline-block;
+  margin-top: 4px;
+  padding: 3px 10px;
+  border-radius: 4px;
+  font-size: 0.75rem;
+  font-weight: bold;
+  letter-spacing: 1px;
+  color: #10131a;
+}
+
+.rank-1 { background: #9aa5a1; }                          /* 先锋：灰绿 */
+.rank-2 { background: #6fbf8f; }                          /* 卫士：青绿 */
+.rank-3 { background: #5b8fd6; }                          /* 十字军：深蓝 */
+.rank-4 { background: #6fc3d6; }                          /* 执政官：浅蓝 */
+.rank-5 { background: #a57fd6; }                          /* 传奇：紫 */
+.rank-6 { background: #d67fb8; }                          /* 万古流芳：品红 */
+.rank-7 { background: #e8c872; }                          /* 超凡入圣：金 */
+.rank-8 { background: #e0503a; color: #fff;               /* 冠绝一世：红，带光晕 */
+          box-shadow: 0 0 12px rgba(224, 80, 58, 0.6); }
+
+/* ---------- 位置标签 ---------- */
+.positions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 12px;
+}
+
+.position-tag {
+  background: rgba(194, 60, 42, 0.12);
+  border: 1px solid rgba(194, 60, 42, 0.45);
+  color: #e08a7c;
+  border-radius: 4px;
+  padding: 2px 8px;
+  font-size: 0.75rem;
+}
+
+/* ---------- 英雄池 ---------- */
+.hero-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 12px;
+}
+
+.hero-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: rgba(255, 255, 255, 0.03);
+  border-radius: 5px;
+  padding: 6px 10px;
+  font-size: 0.88rem;
+}
+
+.hero-stars {
+  color: #e8c872;         /* 实心星：金色 */
+  letter-spacing: 2px;
+  font-size: 0.8rem;
+  white-space: nowrap;
+}
+
+.hero-stars .star-off {
+  color: #3a4257;         /* 空心星：暗灰 */
+}
+
+/* ---------- 打法风格描述 ---------- */
+.play-style {
+  font-size: 0.88rem;
+  line-height: 1.7;
+  color: #aab1c5;
+  border-left: 3px solid #c23c2a;
+  padding-left: 10px;
+  /* 未展开时最多显示 2 行 */
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* 展开后显示完整文字 */
+.player-card.expanded .play-style {
+  -webkit-line-clamp: unset;
+  overflow: visible;
+}
+
+/* ---------- 展开后才显示的额外信息 ---------- */
+.card-extra {
+  display: none;
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px dashed #2a3247;
+  font-size: 0.85rem;
+  color: #9aa1b5;
+}
+
+.player-card.expanded .card-extra {
+  display: block;
+}
+
+.card-extra .extra-row {
+  display: flex;
+  justify-content: space-between;
+  padding: 3px 0;
+}
+
+.card-extra .extra-row b {
+  color: #d8dce6;
+}
+
+.card-extra .btn-edit {
+  margin-top: 10px;
+  width: 100%;
+}
+
+/* ---------- 展开 / 收起提示 ---------- */
+.expand-hint {
+  display: block;
+  text-align: center;
+  margin-top: 12px;
+  color: #565e73;
+  font-size: 0.78rem;
+}
+
+/* ---------- 弹窗（登记/修改表单） ---------- */
+.modal {
+  position: fixed;
+  inset: 0;
+  background: rgba(5, 8, 14, 0.75);
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 24px 12px;
+  overflow-y: auto;
+  z-index: 100;
+}
+
+.modal-box {
+  background: #161b26;
+  border: 1px solid #2a3247;
+  border-radius: 12px;
+  width: 100%;
+  max-width: 520px;
+  padding: 24px;
+}
+
+.modal-title {
+  color: #e8c872;
+  font-size: 1.2rem;
+  margin-bottom: 18px;
+}
+
+/* 表单字段 */
+.field {
+  display: block;
+  margin-bottom: 14px;
+}
+
+.field-row {
+  display: flex;
+  gap: 12px;
+}
+
+.field-row .field { flex: 1; }
+
+.field-label {
+  display: block;
+  font-size: 0.82rem;
+  color: #9aa1b5;
+  margin-bottom: 6px;
+}
+
+.field input[type="text"],
+.field input[type="password"],
+.field select,
+.field textarea {
+  width: 100%;
+  background: #0e1219;
+  border: 1px solid #2a3247;
+  border-radius: 6px;
+  color: #d8dce6;
+  padding: 9px 12px;
+  font-size: 0.92rem;
+  outline: none;
+  font-family: inherit;
+}
+
+.field input:focus,
+.field select:focus,
+.field textarea:focus {
+  border-color: #c23c2a;
+}
+
+.field textarea { resize: vertical; }
+
+/* 位置多选按钮组 */
+.position-picker {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.position-option {
+  border: 1px solid #2a3247;
+  background: #0e1219;
+  color: #7a8299;
+  border-radius: 6px;
+  padding: 8px 0;
+  width: 58px;
+  text-align: center;
+  font-size: 0.85rem;
+  cursor: pointer;
+  user-select: none;
+  transition: all 0.15s;
+}
+
+.position-option.selected {
+  border-color: #c23c2a;
+  background: rgba(194, 60, 42, 0.15);
+  color: #e08a7c;
+}
+
+/* 英雄池动态行 */
+.hero-row {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 8px;
+  align-items: center;
+}
+
+.hero-row input {
+  flex: 1;
+  background: #0e1219;
+  border: 1px solid #2a3247;
+  border-radius: 6px;
+  color: #d8dce6;
+  padding: 8px 12px;
+  font-size: 0.9rem;
+  outline: none;
+}
+
+.hero-row select {
+  background: #0e1219;
+  border: 1px solid #2a3247;
+  border-radius: 6px;
+  color: #e8c872;
+  padding: 8px;
+  font-size: 0.85rem;
+  outline: none;
+}
+
+.hero-row .btn-remove-hero {
+  background: transparent;
+  border: none;
+  color: #565e73;
+  font-size: 1.1rem;
+  cursor: pointer;
+  padding: 4px 6px;
+}
+
+.hero-row .btn-remove-hero:hover { color: #e0503a; }
+
+#btn-add-hero { margin-top: 2px; }
+
+/* 表单错误提示 */
+.form-error {
+  background: rgba(224, 80, 58, 0.12);
+  border: 1px solid rgba(224, 80, 58, 0.5);
+  color: #e08a7c;
+  border-radius: 6px;
+  padding: 8px 12px;
+  font-size: 0.85rem;
+  margin-bottom: 14px;
+}
+
+.modal-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+}
+
+/* ---------- 空结果提示 & 页脚 ---------- */
+.empty-tip {
+  text-align: center;
+  color: #7a8299;
+  margin-top: 60px;
+  font-size: 1rem;
+}
+
+.site-footer {
+  text-align: center;
+  margin-top: 48px;
+  padding: 0 16px;
+  color: #565e73;
+  font-size: 0.78rem;
+}
+
+/* ---------- 手机端微调 ---------- */
+@media (max-width: 480px) {
+  .site-title { font-size: 1.5rem; }
+  .player-list { grid-template-columns: 1fr; }
+  .toolbar { flex-direction: column; align-items: stretch; }
+  .search-input, .filter-select { max-width: none; width: 100%; }
+}

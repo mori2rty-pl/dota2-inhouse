@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <!-- 适配手机屏幕 -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dota 2 内战玩家资料库</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- 页面顶部：标题 + 登记入口 + 筛选搜索区 -->
+  <header class="site-header">
+    <h1 class="site-title">DOTA 2 <span>内战玩家资料库</span></h1>
+    <p class="site-subtitle">知己知彼，BP 不慌</p>
+
+    <!-- 登记新资料入口 -->
+    <button id="btn-register" class="btn-primary">＋ 登记我的资料</button>
+
+    <div class="toolbar">
+      <!-- 搜索框：支持玩家昵称 / 英雄名 -->
+      <input
+        type="search"
+        id="search-input"
+        class="search-input"
+        placeholder="搜索玩家昵称或英雄名…"
+        autocomplete="off"
+      >
+      <!-- 段位筛选（选项由 app.js 自动生成） -->
+      <select id="rank-filter" class="filter-select" aria-label="按段位筛选"></select>
+      <!-- 位置筛选（选项由 app.js 自动生成） -->
+      <select id="position-filter" class="filter-select" aria-label="按位置筛选"></select>
+    </div>
+
+    <!-- 当前筛选结果数量提示 -->
+    <p id="result-count" class="result-count"></p>
+  </header>
+
+  <!-- 玩家卡片列表（由 app.js 渲染） -->
+  <main id="player-list" class="player-list"></main>
+
+  <!-- 没有匹配结果时的提示 -->
+  <p id="empty-tip" class="empty-tip" hidden>没有找到匹配的玩家，换个条件试试？</p>
+
+  <footer class="site-footer">
+    <p>想改自己的资料？点开你的卡片，点「修改资料」并输入登记时设置的密码</p>
+  </footer>
+
+  <!-- ============================================================
+       登记 / 修改资料的弹窗表单（默认隐藏，由 app.js 控制显示）
+       ============================================================ -->
+  <div id="form-modal" class="modal" hidden>
+    <div class="modal-box">
+      <h2 id="form-title" class="modal-title">登记我的资料</h2>
+
+      <form id="player-form">
+        <!-- 昵称 -->
+        <label class="field">
+          <span class="field-label">昵称 *</span>
+          <input type="text" id="f-nickname" maxlength="20" required placeholder="你的游戏昵称">
+        </label>
+
+        <!-- 段位 + 星阶 -->
+        <div class="field-row">
+          <label class="field">
+            <span class="field-label">段位 *</span>
+            <select id="f-rank" required></select>
+          </label>
+          <label class="field" id="tier-field">
+            <span class="field-label">星阶 *</span>
+            <select id="f-rank-tier"></select>
+          </label>
+        </div>
+
+        <!-- 擅长位置（多选） -->
+        <div class="field">
+          <span class="field-label">擅长位置 *（可多选）</span>
+          <div id="f-positions" class="position-picker"></div>
+        </div>
+
+        <!-- 英雄池（动态行） -->
+        <div class="field">
+          <span class="field-label">英雄池 *（至少 1 个）</span>
+          <div id="f-heroes"></div>
+          <button type="button" id="btn-add-hero" class="btn-ghost">＋ 添加英雄</button>
+        </div>
+
+        <!-- 打法介绍 -->
+        <label class="field">
+          <span class="field-label">打法风格介绍</span>
+          <textarea id="f-style" rows="3" maxlength="500"
+            placeholder="例如：喜欢游走支援，节奏感强；对线凶但容易上头…"></textarea>
+        </label>
+
+        <!-- 编辑密码（登记时=设置密码；修改时=验证身份） -->
+        <label class="field">
+          <span class="field-label" id="password-label">设置编辑密码 *</span>
+          <input type="password" id="f-password" minlength="4" required
+            placeholder="至少 4 位，以后修改资料要用">
+        </label>
+
+        <!-- 换新密码（仅修改资料时显示，可留空） -->
+        <label class="field" id="new-password-field" hidden>
+          <span class="field-label">换新密码（可留空）</span>
+          <input type="password" id="f-new-password" minlength="4"
+            placeholder="留空则保持原密码">
+        </label>
+
+        <!-- 错误提示区域 -->
+        <p id="form-error" class="form-error" hidden></p>
+
+        <div class="modal-actions">
+          <button type="button" id="btn-cancel" class="btn-ghost">取消</button>
+          <button type="submit" id="btn-submit" class="btn-primary">保存</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- 页面逻辑 -->
+  <script src="app.js"></script>
+</body>
+</html>
